@@ -6,7 +6,7 @@
 /*   By: burozdem <burozdem@student.42kocaeli.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/13 02:26:06 by burozdem          #+#    #+#             */
-/*   Updated: 2025/11/14 20:51:32 by burozdem         ###   ########.fr       */
+/*   Updated: 2025/11/22 04:54:48 by burozdem         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,12 +46,12 @@ static	void	ft_putnum(int n)
 		write(1, &buf[i], 1);
 }
 
-static void	signal_handler(int sig, siginfo_t *info, void *context)
+static void	signal_handler(int sig, siginfo_t *info, void *nting)
 {
 	int				bit;
 	unsigned char	c;
 
-	(void)context;
+	(void)nting;
 	bit = 0;
 	if (sig == SIGUSR2)
 		bit = 1;

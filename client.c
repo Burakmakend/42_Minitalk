@@ -6,29 +6,29 @@
 /*   By: burozdem <burozdem@student.42kocaeli.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/13 02:26:18 by burozdem          #+#    #+#             */
-/*   Updated: 2025/11/14 08:12:51 by burozdem         ###   ########.fr       */
+/*   Updated: 2025/11/22 04:29:24 by burozdem         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <signal.h>
 #include <unistd.h>
 
-static volatile sig_atomic_t	g_acked = 0;
+static volatile sig_atomic_t	g_aprved = 0;
 
 static void	caught_ack(int a)
 {
 	(void)a;
-	g_acked = 1;
+	g_aprved = 1;
 }
 
-static void	send_bit(pid_t srv, int b)
+static void	send_bit(pid_t srv, int sig_bit)
 {
-	g_acked = 0;
-	if (b == 1)
+	g_aprved = 0;
+	if (sig_bit == 1)
 		kill(srv, SIGUSR2);
 	else
 		kill(srv, SIGUSR1);
-	while (g_acked == 0)
+	while (g_aprved == 0)
 		pause();
 }
 
@@ -45,7 +45,7 @@ static void	send_char(pid_t srv, unsigned char c)
 	{
 		bits[i] = temp % 2;
 		temp = temp / 2;
-		i = i + 1;
+		i++;
 	}
 	j = 7;
 	while (j >= 0)
@@ -57,9 +57,9 @@ static void	send_char(pid_t srv, unsigned char c)
 
 static int	ft_atoi(char *str)
 {
-	unsigned int	i;
-	int				sign;
-	long int		number;
+	int	i;
+	int	sign;
+	int	number;
 
 	i = 0;
 	number = 0;
