@@ -6,7 +6,7 @@
 /*   By: burozdem <burozdem@student.42kocaeli.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/13 02:26:06 by burozdem          #+#    #+#             */
-/*   Updated: 2025/11/14 08:17:43 by burozdem         ###   ########.fr       */
+/*   Updated: 2025/11/14 20:51:32 by burozdem         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ struct s_mntlk_buf
 
 static struct s_mntlk_buf	g_glbl_buf = {0, 0};
 
-void	put_number(int n)
+static	void	ft_putnum(int n)
 {
 	char	buf[12];
 	int		i;
@@ -78,7 +78,7 @@ int	main(void)
 	struct sigaction	sa;
 
 	write(1, "Server PID: ", 12);
-	put_number(getpid());
+	ft_putnum(getpid());
 	write(1, "\n", 1);
 	sigemptyset(&sa.sa_mask);
 	sa.sa_flags = SA_SIGINFO;
